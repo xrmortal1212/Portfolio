@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <!-- =====================================================
+       PAGE TITLE
+  ====================================================== -->
+
+  <title>Raman - Personal Portfolio & Resume</title>
+
+
+  <!-- =====================================================
+       META
+  ====================================================== -->
+
+  <meta name="description"
+    content="Raman - Personal Portfolio & Resume. Web Developer, Web Designer and Laravel Developer.">
+
+  <meta name="keywords" content="Raman, Portfolio, Web Developer, Web Designer, Laravel, UI Designer">
+
+  <meta name="author" content="Raman">
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+
+  <!-- =====================================================
+       FAVICON
+  ====================================================== -->
+
+  <link rel="icon" href="./img/favicon/favicon.png" sizes="any">
+
+  <link rel="apple-touch-icon" href="img/favicon/favicon.png">
+
+  <link rel="manifest" href="img/favicon/manifest.webmanifest">
+
+
+  <!-- =====================================================
+       OPEN GRAPH
+  ====================================================== -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"
+    integrity="sha512-oJ8QbaQThQoJZ7oEv+29jfPM6CcP+zUxh3PKJs1vyOhx0UraUrE7PQgeItu3dOuCJyrzWpoYMsVjkkPEBzbUqw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <meta property="og:title" content="Raman - Personal Portfolio & Resume">
+
+  <meta property="og:description" content="Creative personal portfolio of Raman.">
+
+  <meta property="og:url" content="http://localhost:4200">
+
+
+  <!-- =====================================================
+       MAIN CSS
+  ====================================================== -->
+
+  <link rel="stylesheet" href="css/plugins.css">
+
+  <link rel="stylesheet" href="css/main.css">
+
+
+  <!-- =====================================================
+       RAMAN VIDEO LOADER CSS
+  ====================================================== -->
+
+  <style>
+    /* =====================================================
+       LOADER
+    ====================================================== */
+
+    #loader {
+
+      position: fixed;
+
+      inset: 0;
+
+      width: 100%;
+      height: 100vh;
+
+      z-index: 999999;
+
+      background: #000;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      overflow: hidden;
+
+      opacity: 1;
+
+      visibility: visible;
+
+      pointer-events: all;
+
+      transition:
+        opacity 0.8s cubic-bezier(.77,
+          0,
+          .18,
+          1),
+        visibility 0.8s ease;
+
+    }
+
+
+    /* =====================================================
+       VIDEO WRAPPER
+    ====================================================== */
+
+    .raman-loader-video {
+
+      position: absolute;
+
+      inset: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      overflow: hidden;
+
+      background: #000;
+
+    }
+
+
+    /* =====================================================
+       VIDEO
+    ====================================================== */
+
+    .raman-loader-video video {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      object-position: center;
+
+      display: block;
+
+    }
+
+
+    /* =====================================================
+       DESKTOP VIDEO
+       
+       Original video is 720x1280 = 9:16.
+       On desktop we don't want it to stretch ugly.
+    ====================================================== */
+
+    @media (min-width: 768px) {
+
+      .raman-loader-video video {
+
+        width: auto;
+
+        height: 100%;
+
+        max-width: 100%;
+
+        object-fit: contain;
+
+      }
+
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ====================================================== */
+
+    @media (max-width: 767px) {
+
+      .raman-loader-video video {
+
+        width: 100%;
+
+        height: 100%;
+
+        object-fit: cover;
+
+      }
+
+    }
+
+
+    /* =====================================================
+       VIDEO OVERLAY
+       
+       Very subtle white layer.
+    ====================================================== */
+
+    .raman-loader-overlay {
+
+      position: absolute;
+
+      inset: 0;
+
+      background:
+        rgba(255,
+          255,
+          255,
+          0.02);
+
+      pointer-events: none;
+
+    }
+
+
+    /* =====================================================
+       LOADER EXIT
+    ====================================================== */
+
+    #loader.loaded {
+
+      opacity: 0;
+
+      visibility: hidden;
+
+      pointer-events: none;
+
+    }
+
+
+    /* =====================================================
+       IMPACT / FLASH
+       
+       Small flash after video finishes.
+    ====================================================== */
+
+    .raman-loader-impact {
+
+      position: absolute;
+
+      inset: 0;
+
+      background: #ffffff;
+
+      opacity: 0;
+
+      pointer-events: none;
+
+    }
+
+
+    #loader.impact .raman-loader-impact {
+
+      animation:
+        loaderImpact 0.35s ease-out forwards;
+
+    }
+
+
+    @keyframes loaderImpact {
+
+      0% {
+
+        opacity: 0;
+
+      }
+
+      25% {
+
+        opacity: .45;
+
+      }
+
+      100% {
+
+        opacity: 0;
+
+      }
+
+    }
+
+
+    /* =====================================================
+       LOADER EXIT SCALE
+    ====================================================== */
+
+    #loader.loaded .raman-loader-video {
+
+      transform:
+        scale(1.03);
+
+      transition:
+        transform 0.8s cubic-bezier(.77,
+          0,
+          .18,
+          1);
+
+    }
+
+
+    /* =====================================================
+       REDUCED MOTION
+    ====================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #loader {
+
+        transition: none;
+
+      }
+
+    }
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       RAMAN VIDEO LOADER
+  ====================================================== -->
+
+  <div id="loader">
+
+
+    <div class="raman-loader-video">
+
+
+      <!-- =================================================
+           YOUR VIDEO
+           
+           Put your uploaded video here:
+           
+           public/loader/raman-loader.mp4
+      ================================================== -->
+
+      <video id="ramanLoaderVideo" autoplay muted playsinline preload="auto">
+
+        <source src="/match-cut.mp4" type="video/mp4">
+
+        Your browser does not support video.
+
+      </video>
+
+
+      <!-- =================================================
+           SUBTLE OVERLAY
+      ================================================== -->
+
+      <div class="raman-loader-overlay"></div>
+
+
+    </div>
+
+
+    <!-- =================================================
+         IMPACT FLASH
+    ================================================== -->
+
+    <div class="raman-loader-impact"></div>
+
+
+  </div>
+
+
+  <!-- =====================================================
+       ANGULAR APPLICATION
+  ====================================================== -->
+
+  <app-root></app-root>
+
+
+  <!-- =====================================================
+       LIBRARIES
+  ====================================================== -->
+
+  <script src="js/libs.min.js"></script>
+
+
+  <!-- =====================================================
+       LOADER SCRIPT
+  ====================================================== -->
+
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+
+        /* ================================================
+           ELEMENTS
+        ================================================= */
+
+        const loader =
+          document.getElementById(
+            "loader"
+          );
+
+
+        const video =
+          document.getElementById(
+            "ramanLoaderVideo"
+          );
+
+
+        if (
+          !loader ||
+          !video
+        ) {
+
+          return;
+
+        }
+
+
+        /* ================================================
+           LOADER STATE
+        ================================================= */
+
+        let loaderFinished = false;
+
+
+        /* ================================================
+           FINISH LOADER
+        ================================================= */
+
+        function finishLoader() {
+
+
+          if (loaderFinished) {
+
+            return;
+
+          }
+
+
+          loaderFinished = true;
+
+
+          /*
+            First small impact flash.
+          */
+
+          loader.classList.add(
+            "impact"
+          );
+
+
+          /*
+            Give the flash a tiny moment,
+            then fade the entire loader.
+          */
+
+          setTimeout(
+            function () {
+
+              loader.classList.add(
+                "loaded"
+              );
+
+            },
+            120
+          );
+
+
+          /*
+            Completely remove pointer
+            interaction after animation.
+          */
+
+          setTimeout(
+            function () {
+
+              loader.style.display =
+                "none";
+
+            },
+            1000
+          );
+
+        }
+
+
+        /* ================================================
+           VIDEO ENDED
+        ================================================= */
+
+        video.addEventListener(
+          "ended",
+          function () {
+
+            finishLoader();
+
+          }
+        );
+
+
+        /* ================================================
+           VIDEO ERROR
+           
+           If video fails, don't leave the
+           website stuck on loader.
+        ================================================= */
+
+        video.addEventListener(
+          "error",
+          function () {
+
+            setTimeout(
+              function () {
+
+                finishLoader();
+
+              },
+              800
+            );
+
+          }
+        );
+
+
+        /* ================================================
+           START VIDEO
+        ================================================= */
+
+        const playVideo =
+          video.play();
+
+
+        /*
+          Some browsers return a Promise.
+        */
+
+        if (
+          playVideo !== undefined
+        ) {
+
+          playVideo.catch(
+            function () {
+
+              /*
+                Video autoplay may be blocked.
+                Since muted autoplay is normally
+                allowed, this is only a fallback.
+              */
+
+              setTimeout(
+                function () {
+
+                  finishLoader();
+
+                },
+                2500
+              );
+
+            }
+          );
+
+        }
+
+
+        /* ================================================
+           FALLBACK
+           
+           Your video is approximately 2.3 seconds.
+           If "ended" somehow doesn't fire,
+           don't keep the website stuck forever.
+        ================================================= */
+
+        setTimeout(
+          function () {
+
+            finishLoader();
+
+          },
+          5000
+        );
+
+
+      }
+    );
+
+  </script>
+
+
+  <!-- =====================================================
+       APPLICATION SCRIPTS
+  ====================================================== -->
+
+  <script src="js/app.js"></script>
+
+  <script src="js/gallery-init.js"></script>
+
+
+</body>
+
+</html>

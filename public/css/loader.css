@@ -1,0 +1,514 @@
+/* =========================================================
+   RAMAN PARACHUTE LOADER
+========================================================= */
+
+#loader {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    z-index: 999999;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    /* Sky colors */
+    background: linear-gradient(135deg, #62cff4 0%, #2c67f2 100%);
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: all;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================================
+   MAIN LOADER
+========================================================= */
+
+.parachute-loader {
+
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    overflow: hidden;
+    /* Sky colors */
+    background: linear-gradient(135deg, #62cff4 0%, #2c67f2 100%);
+
+    font-family: sans-serif;
+
+}
+
+
+/* =========================================================
+   WIND LINES
+========================================================= */
+
+.parachute-loader .wind-line {
+
+    position: absolute;
+
+    width: 2px;
+
+    background:
+        rgba(255, 255, 255, 0.6);
+
+    border-radius: 2px;
+
+    bottom: -50px;
+
+    animation:
+        windUp 0.8s linear infinite;
+
+}
+
+
+/* Wind 1 */
+
+.parachute-loader .wind-1 {
+
+    left: 20%;
+
+    height: 40px;
+
+    animation-delay: 0s;
+
+    animation-duration: 0.5s;
+
+}
+
+
+/* Wind 2 */
+
+.parachute-loader .wind-2 {
+
+    left: 80%;
+
+    height: 60px;
+
+    animation-delay: 0.2s;
+
+    animation-duration: 0.7s;
+
+}
+
+
+/* Wind 3 */
+
+.parachute-loader .wind-3 {
+
+    left: 10%;
+
+    height: 30px;
+
+    animation-delay: 0.4s;
+
+    animation-duration: 0.6s;
+
+}
+
+
+/* Wind 4 */
+
+.parachute-loader .wind-4 {
+
+    left: 90%;
+
+    height: 50px;
+
+    animation-delay: 0.1s;
+
+    animation-duration: 0.8s;
+
+}
+
+
+/* Wind 5 */
+
+.parachute-loader .wind-5 {
+
+    left: 50%;
+
+    height: 25px;
+
+    animation-delay: 0.5s;
+
+    animation-duration: 0.4s;
+
+}
+
+
+/* =========================================================
+   CLOUDS
+========================================================= */
+
+.parachute-loader .cloud {
+
+    position: absolute;
+
+    background: #fff;
+
+    border-radius: 50%;
+
+    bottom: -100px;
+
+    opacity: 0.8;
+
+    animation:
+        moveCloudsUp 3s linear infinite;
+
+}
+
+
+/* Cloud pseudo elements */
+
+.parachute-loader .cloud::after,
+.parachute-loader .cloud::before {
+
+    content: "";
+
+    position: absolute;
+
+    background: inherit;
+
+    border-radius: 50%;
+
+}
+
+
+/* =========================================================
+   CLOUD 1
+========================================================= */
+
+.parachute-loader .cloud-1 {
+
+    width: 60px;
+
+    height: 60px;
+
+    left: 10%;
+
+    animation-duration: 2.5s;
+
+}
+
+
+.parachute-loader .cloud-1::after {
+
+    width: 40px;
+
+    height: 40px;
+
+    top: -20px;
+
+    left: 10px;
+
+}
+
+
+.parachute-loader .cloud-1::before {
+
+    width: 50px;
+
+    height: 50px;
+
+    top: -10px;
+
+    left: 30px;
+
+}
+
+
+/* =========================================================
+   CLOUD 2
+========================================================= */
+
+.parachute-loader .cloud-2 {
+
+    width: 80px;
+
+    height: 80px;
+
+    right: 15%;
+
+    animation-duration: 3.2s;
+
+    animation-delay: 1s;
+
+    opacity: 0.6;
+
+}
+
+
+.parachute-loader .cloud-2::after {
+
+    width: 50px;
+
+    height: 50px;
+
+    top: -25px;
+
+    left: 15px;
+
+}
+
+
+.parachute-loader .cloud-2::before {
+
+    width: 60px;
+
+    height: 60px;
+
+    top: -15px;
+
+    left: 40px;
+
+}
+
+
+/* =========================================================
+   PARACHUTIST
+========================================================= */
+
+.parachute-loader .parachutist-wrapper {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 100px;
+
+    height: 120px;
+
+    animation:
+        sway 3s ease-in-out infinite;
+
+    z-index: 10;
+
+}
+
+
+/* =========================================================
+   SVG
+========================================================= */
+
+.parachute-loader .parachute-svg {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    filter:
+        drop-shadow(0 10px 10px rgba(0, 0, 0, 0.1));
+
+}
+
+
+/* =========================================================
+   LOADING TEXT
+========================================================= */
+
+.parachute-loader .loading-text {
+
+    position: absolute;
+
+    bottom: 20px;
+
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    color: white;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    animation:
+        pulse 1.5s infinite;
+
+    z-index: 20;
+
+}
+
+
+/* =========================================================
+   SWAY
+========================================================= */
+
+@keyframes sway {
+
+    0%,
+    100% {
+
+        transform:
+            translate(-50%, -50%) rotate(-5deg);
+
+    }
+
+    50% {
+
+        transform:
+            translate(-50%, -45%) rotate(5deg);
+
+    }
+
+}
+
+
+/* =========================================================
+   CLOUD ANIMATION
+========================================================= */
+
+@keyframes moveCloudsUp {
+
+    0% {
+
+        bottom: -100px;
+
+        opacity: 0;
+
+    }
+
+    20% {
+
+        opacity: 0.9;
+
+    }
+
+    80% {
+
+        opacity: 0.9;
+
+    }
+
+    100% {
+
+        bottom: 110vh;
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================================================
+   WIND ANIMATION
+========================================================= */
+
+@keyframes windUp {
+
+    0% {
+
+        bottom: -60px;
+
+        opacity: 0;
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        bottom: 110vh;
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================================================
+   TEXT PULSE
+========================================================= */
+
+@keyframes pulse {
+
+    0%,
+    100% {
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        opacity: 0.5;
+
+    }
+
+}
+
+
+/* =========================================================
+   LOADER EXIT
+========================================================= */
+
+#loader.loaded {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .parachute-loader .parachutist-wrapper {
+
+        width: 90px;
+
+        height: 108px;
+
+    }
+
+
+    .parachute-loader .loading-text {
+
+        font-size: 12px;
+
+        letter-spacing: 1.5px;
+
+        bottom: 25px;
+
+    }
+
+}
